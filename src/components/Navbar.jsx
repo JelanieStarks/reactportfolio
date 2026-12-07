@@ -15,7 +15,7 @@ const Navbar = () => {
   const handleClick = () => setNav(!nav);
 
   return (
-    <div className="fixed w-full h-[75px] z-99 flex justify-between items-center px-4 bg-[#efd950] text-blue-900">
+    <div className="fixed w-full h-[75px] z-50 flex justify-between items-center px-4 bg-[#efd950] text-blue-900">
       <div>
         {/* Here is the logo, resize the width to that you find suitable*/}
         <Link to="main" smooth={true} duration={500}><img src={Logo} alt="JS Logo image" style={{ width: "50px" }} /></Link>
@@ -27,6 +27,7 @@ const Navbar = () => {
         <li><Link to="main" smooth={true} duration={500}>Main</Link></li>
         <li><Link to="about" smooth={true} duration={500}>About</Link></li>
         <li><Link to="skills" smooth={true} duration={500}>Skills</Link></li>
+        <li><a href="#couples2do">Couples2Do</a></li>
         <li><Link to="work" smooth={true} duration={500}>Work</Link></li>
         <li><Link to="contact" smooth={true} duration={500}>Contact Me</Link></li>
       </ul>
@@ -47,6 +48,7 @@ const Navbar = () => {
         <li className="py-6 text-4xl"><Link onClick={handleClick} to="main" smooth={true} duration={500}>Main</Link></li>
         <li className="py-6 text-4xl"><Link onClick={handleClick} to="about" smooth={true} duration={500}>About</Link></li>
         <li className="py-6 text-4xl"><Link onClick={handleClick} to="skills" smooth={true} duration={500}>Skills</Link></li>
+        <li className="py-4 text-4xl"><a onClick={handleClick} href="#couples2do">Couples2Do</a></li>
         <li className="py-6 text-4xl"><Link onClick={handleClick} to="work" smooth={true} duration={500}>Work</Link></li>
         <li className="py-6 text-4xl"><Link onClick={handleClick} to="contact" smooth={true} duration={500}>Contact Me</Link></li>
       </ul>

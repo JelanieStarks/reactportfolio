@@ -1,0 +1,58 @@
+name: Publish portfolio and Couples2Do
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: JelanieStarks/Couples-To-do-list-SPA
+          ref: ca481272ce9b80d4e8824e567efa756c85a110ce
+          path: couples2do-source
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Build portfolio
+        env:
+          CI: 'false'
+        run: |
+          npm ci --no-audit --no-fund
+          npm run build
+      - name: Build Couples2Do beta
+        working-directory: couples2do-source
+        env:
+          VITE_SUPABASE_URL: https://qdasqbghmdircokpwlwr.supabase.co
+          VITE_SUPABASE_PUBLISHABLE_KEY: sb_publishable_SASQSSlY2KqwhvjbiCTm0Q_Ryx64e9q
+          VITE_ENABLE_SUPABASE_AUTH: 'true'
+          VITE_ENABLE_SUPABASE_SYNC: 'true'
+        run: |
+          npm ci --no-audit --no-fund
+          npm run build:web
+          mkdir -p ../build/couples2do
+          cp -a dist/. ../build/couples2do/
+          test -f ../build/couples2do/index.html
+      - uses: actions/upload-artifact@v4
+        with:
+          name: portfolio-site
+          path: build
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: build
+      - uses: actions/deploy-pages@v4
+        id: deployment
